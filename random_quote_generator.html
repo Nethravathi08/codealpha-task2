@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f5;
+            color: #222;
+        }
+
+        .quote-container {
+            width: min(700px, 100%);
+            text-align: center;
+            background: #ffffff;
+            padding: 55px 45px;
+            border: 1px solid #e8e8e8;
+            border-radius: 18px;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 35px;
+        }
+
+        .quote-mark {
+            font-family: Georgia, serif;
+            font-size: 64px;
+            line-height: 0.5;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        #quote {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(24px, 4vw, 36px);
+            line-height: 1.45;
+            margin-bottom: 22px;
+        }
+
+        #author {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        #author::before {
+            content: "— ";
+        }
+
+        .new-quote {
+            border: none;
+            background: #222;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .new-quote:hover {
+            background: #444;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 500px) {
+            .quote-container {
+                padding: 40px 24px;
+            }
+
+            .quote-mark {
+                font-size: 52px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="quote-container">
+        <div class="title">Random Quote</div>
+
+        <div class="quote-mark">“</div>
+
+        <p id="quote"></p>
+        <p id="author"></p>
+
+        <button class="new-quote" onclick="showRandomQuote()">
+            New Quote
+        </button>
+    </main>
+
+    <script>
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "It always seems impossible until it's done.",
+                author: "Nelson Mandela"
+            },
+            {
+                text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                author: "Winston Churchill"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "The future depends on what you do today.",
+                author: "Mahatma Gandhi"
+            },
+            {
+                text: "Do what you can, with what you have, where you are.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "Dream big and dare to fail.",
+                author: "Norman Vincent Peale"
+            },
+            {
+                text: "The secret of getting ahead is getting started.",
+                author: "Mark Twain"
+            },
+            {
+                text: "Everything you can imagine is real.",
+                author: "Pablo Picasso"
+            },
+            {
+                text: "Great things are done by a series of small things brought together.",
+                author: "Vincent van Gogh"
+            },
+            {
+                text: "Happiness depends upon ourselves.",
+                author: "Aristotle"
+            },
+            {
+                text: "Stay hungry, stay foolish.",
+                author: "Steve Jobs"
+            }
+        ];
+
+        let currentQuoteIndex = -1;
+
+        function showRandomQuote() {
+            let randomIndex;
+
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (quotes.length > 1 && randomIndex === currentQuoteIndex);
+
+            currentQuoteIndex = randomIndex;
+
+            document.getElementById("quote").textContent =
+                quotes[randomIndex].text;
+
+            document.getElementById("author").textContent =
+                quotes[randomIndex].author;
+        }
+
+        // Display a random quote when the page opens
+        showRandomQuote();
+    </script>
+
+</body>
+</html>
